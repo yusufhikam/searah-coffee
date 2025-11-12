@@ -1,0 +1,80 @@
+import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { Button } from "./ui/button";
+
+type Props = React.ComponentProps<typeof Button> & {
+  title: string;
+  arrowWidth?: number;
+  arrowHeight?: number;
+  arrowColor?: "black" | "white";
+  fontSize?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
+  fontWeight?: "normal" | "bold" | "semibold" | "black";
+  className?: string;
+  hiddenarrow?: boolean;
+  positionArrow?: "static" | "absolute";
+  itemAlign?: "center" | "between";
+};
+
+const ButtonRoller = ({
+  arrowWidth = 23,
+  arrowHeight = 23,
+  className,
+  fontSize = "3xl",
+  fontWeight = "normal",
+  title,
+  arrowColor = "black",
+  hiddenarrow = false,
+  positionArrow = "absolute",
+  itemAlign = "center",
+  ...props
+}: Props) => {
+  return (
+    <Button
+      {...props}
+      className={cn(
+        "font-vcNudgeNormal categories_section_item_link group relative flex cursor-pointer items-center gap-5 px-2 uppercase",
+
+        className,
+        `text-${fontSize}`,
+        `font-${fontWeight}`,
+        itemAlign === "center" && "justify-center",
+        itemAlign === "between" && "justify-between",
+      )}
+    >
+      <div className="bg-searah-cream-500 absolute inset-0 origin-bottom scale-y-0 transition-all duration-300 ease-in-out group-hover:scale-y-100" />
+      <div className="relative flex h-full items-center justify-center overflow-hidden">
+        {[0, 1].map((i) => (
+          <h2
+            key={i}
+            className={cn(
+              "z-[1] transition-all duration-300 group-hover:font-bold group-hover:text-white",
+              i === 0
+                ? "absolute translate-y-52 group-hover:translate-y-0"
+                : "group-hover:-translate-y-52",
+            )}
+          >
+            {title}
+          </h2>
+        ))}
+      </div>
+      <Image
+        src={"/images/logo/Logo_arrow.png"}
+        alt="arrow"
+        width={arrowWidth}
+        height={arrowHeight}
+        className={cn(
+          `origin-bottom transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-12`,
+
+          arrowHeight &&
+            arrowWidth &&
+            `h-[${arrowHeight}px] w-[${arrowWidth}px]`,
+          arrowColor === "black" && "invert group-hover:invert-0",
+          positionArrow === "absolute" && "absolute right-1/5",
+          hiddenarrow ? "hidden" : "block",
+        )}
+      />
+    </Button>
+  );
+};
+
+export default ButtonRoller;

@@ -1,0 +1,12 @@
+@custom-media --isMediumMobile (min-width: 375px);
+@custom-media --isLargeMobile (min-width: 425px);
+
+@media (min-width: 320px) and (max-width: 376px) {
+  #menu-list {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .menu-card-wrapper {
+    min-width: 200px;
+  }
+}
